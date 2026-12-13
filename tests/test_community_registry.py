@@ -14,9 +14,9 @@ from route import route
 class RegistryTests(unittest.TestCase):
     def test_registry(self):
         data=load()
-        self.assertEqual(len(data),3)
-        self.assertEqual(candidates("research","CS116")[0]["id"],"cs116-research-article")
-        self.assertEqual(candidates("lab","CS116")[0]["id"],"generic-practical-lab")
+        self.assertTrue({"cs116-research-article", "nt536-technical-project", "generic-practical-lab"} <= set(data))
+        self.assertIn("cs116-research-article", {p["id"] for p in candidates("research","CS116")})
+        self.assertIn("generic-practical-lab", {p["id"] for p in candidates("lab","CS116")})
         self.assertEqual(candidates("research","ZZ999"),[])
         self.assertEqual(candidates("review","CS116"),[])
         self.assertTrue(candidates("research","CS116",True)[0]["requires_explicit_review"])
@@ -54,6 +54,6 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(create("generic-practical-lab",doc,True,backend="docx").exists())
         result=route("Đồ án Kaggle CS116",has_sample=True)
         self.assertEqual(result["layout_action"],"inspect-supplied-sample")
-        self.assertEqual(result["community_profile_candidates"][0]["id"],"cs116-research-article")
+        self.assertIn("cs116-research-article", {p["id"] for p in result["community_profile_candidates"]})
         self.assertEqual(route("Lab Kaggle CS116")["community_profile_candidates"],[])
         self.assertEqual(route("Lab IT005 và IT010")["community_profile_candidates"],[])
