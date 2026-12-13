@@ -1,6 +1,13 @@
 # Changelog
 
-## v2.4.0 (development)
+## v3.0.0 (development)
+
+- Six optional native Codex role TOMLs and safe opt-in installer.
+- Evidence reconciliation and independent review gates, serial fallback.
+- Vietnamese beginner guide for user-wide/project-scoped installation, prompts and troubleshooting.
+- Structural and installer tests; live delegation not yet benchmarked.
+
+## v2.4.0
 
 - One-entry router and advisory course registry for five course codes.
 - Conservative CLI routing hints and ambiguity tests.

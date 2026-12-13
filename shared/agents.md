@@ -1,12 +1,24 @@
 # Optional subagent orchestration
 
-Use for substantial reports only when the runtime supports agents and the user authorizes delegation. This file is a workflow reference, not a runtime-specific agent registration.
+Use only when supported and authorized. The primary agent is coordinator and remains responsible for route, scope, evidence reconciliation and final integration. Native role assets are in shared/native-agents and may be installed with uit_report.py install-agents PROJECT; otherwise use generic agents with the same instructions or execute serially.
 
-- Coordinator: owns route, template, deliverable scope, evidence ledger and final integration.
-- Repository auditor: read-only source inspection; record file/commit/function/log locators and distinguish code from execution.
-- Literature verifier: verify original papers, citations and metric definitions; return bibliography candidates with sources.
-- Data analyst: run lightweight permitted analysis; record inputs, split and reproducible scripts; own figures only.
-- Writer: use reconciled evidence to edit designated sections; no invented results.
-- QA reviewer: inspect source, logs, rendered PDF pages and evidence independently of writing; report PASS/FAIL/NOT RUN.
+| Role | Scope |
+|---|---|
+| uit-repo-auditor | Read source, notebooks and logs, never edit |
+| uit-literature-verifier | Verify citations and metric definitions |
+| uit-data-analyst | Bounded local analysis; assigned figures and evidence only |
+| uit-academic-writer | Assigned sections from reconciled claims |
+| uit-document-engineer | Assigned document source, build and rendering |
+| uit-independent-reviewer | Read-only rubric, evidence and visual QA findings |
 
-Parallelize independent audit, literature and data tasks; wait for their evidence before final writing. Give every agent unique paths or read-only scope. Reconcile discrepancies centrally. If agents are unavailable, run these phases serially. Do not claim subagent use unless actually performed. No unapproved GPU experiments, submission, publication or remote writes.
+## Stages and gates
+1. Coordinator reads the actual assignment and sample; selects route, template, format, scope and permitted operations. Simple labs normally stay serial.
+2. For substantial reports, if allowed, delegate at most three independent evidence tasks at once (repo, literature, data). Never spawn recursively. Close completed threads where supported. If unavailable, run serially.
+3. Reconcile claims centrally. Every quantitative claim needs source, locator, version, value, status and caveat. Conflicting claims remain disputed until direct evidence resolves them. Never choose the most flattering score; separate public/private/validation and filename scores.
+4. Write only after reconciliation. Assign disjoint section paths; no concurrent writers in a single file. Coordinator merges and verifies citations and cross-references.
+5. Document engineer compiles and renders; reviewer checks source, logs and each rendered page independently. Return prioritized findings, not an unsupported pass. Coordinator fixes material issues and reruns affected QA.
+6. Handoff records actual roles used (or serial fallback), commands, evidence, missing items and distinct technical/visual/scientific statuses.
+
+No unapproved GPU experiments, submission, publication, remote writes or disclosure of private files. Native role configurations inherit the user's runtime/model choices; no global settings are changed. The read-only role configuration is defense in depth, not a substitute for user permission and scope. Subagents can increase token use; avoid unnecessary delegation.
+
+Reference: https://learn.chatgpt.com/docs/agent-configuration/subagents
