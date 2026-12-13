@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "synthetic-lab",
+      "profile": "lab-report",
+      "assignment": "Explain sorting and summary statistics on the supplied synthetic list. Show actual checks and limitations.",
+      "input": "Use the lab() input in demo_experiments.py; provide identical input code to both conditions, not demo.py report prose."
+    },
+    {
+      "id": "synthetic-system",
+      "profile": "classic-technical",
+      "assignment": "Document the input validation requirements, architecture, implementation and test outcomes.",
+      "input": "Use technical() implementation and inputs in demo_experiments.py; do not provide generated report."
+    },
+    {
+      "id": "synthetic-regression",
+      "profile": "scientific-article",
+      "assignment": "Explain train/test split, constant baseline, OLS, MAE and limits of generalization.",
+      "input": "Use research() implementation and inputs in demo_experiments.py; do not provide generated report."
+    }
+  ]
+}
