@@ -1,10 +1,11 @@
 \documentclass[a4paper,12pt]{report}
-\usepackage[left=30mm,right=20mm,top=20mm,bottom=20mm]{geometry}
+\usepackage[left=30mm,right=20mm,top=20mm,bottom=20mm,headheight=16pt,headsep=5mm,footskip=10mm]{geometry}
 \usepackage{setspace,fancyhdr}
-\IfFileExists{extsizes.sty}{\usepackage{extsizes}}{}
+\usepackage[fontsize=13pt]{scrextend}
 \usepackage{fontspec}
 \usepackage{amsmath,graphicx,booktabs,tabularx}
 \usepackage{caption}
+\usepackage{indentfirst}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
@@ -17,13 +18,20 @@
 \onehalfspacing
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small \Course}
-\fancyhead[R]{\small \ShortTitle}
+\fancyhead[L]{\footnotesize \Course}
+\fancyhead[R]{\footnotesize \ShortTitle}
 \fancyfoot[L]{\small \Group}
 \fancyfoot[R]{\thepage}
-\setlength{\headheight}{16pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize \Course}
+  \fancyhead[R]{\footnotesize \ShortTitle}
+  \fancyfoot[L]{\small \Group}
+  \fancyfoot[R]{\thepage}
+}
+\renewcommand{\bibname}{Tài liệu tham khảo}
 \begin{document}
-\fontsize{13}{19.5}\selectfont
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\
@@ -39,6 +47,7 @@ GVHD: \Instructor\\
 \Group\par\vfill
 TP. Hồ Chí Minh, \ReportDate
 \end{titlepage}
+\setcounter{page}{1}
 \cleardoublepage
 \thispagestyle{empty}
 \begin{center}\Large\bfseries NHẬN XÉT CỦA GIẢNG VIÊN\end{center}
@@ -51,6 +60,7 @@ TP. Hồ Chí Minh, \ReportDate
 \repeat
 \clearpage
 \pagenumbering{roman}
+\hypersetup{pageanchor=true}
 \chapter*{Tóm tắt nội dung}
 \addcontentsline{toc}{chapter}{Tóm tắt nội dung}
 \input{sections/abstract}
@@ -60,4 +70,5 @@ TP. Hồ Chí Minh, \ReportDate
 \clearpage
 \pagenumbering{arabic}
 \input{sections/body}
+\input{sections/references}
 \end{document}
