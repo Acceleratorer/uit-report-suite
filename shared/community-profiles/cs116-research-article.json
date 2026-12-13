@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "cs116-research-article",
+  "title": "CS116 empirical report (community suggestion)",
+  "course": "CS116",
+  "kinds": [
+    "research"
+  ],
+  "base_profile": "scientific-article",
+  "layout": {
+    "margins_mm": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "main_font": "New Computer Modern"
+  },
+  "provenance": {
+    "type": "sample-inspired",
+    "description": "Derived from the suite's existing scientific-article design; not a verified course-wide requirement.",
+    "license": "MIT",
+    "redistribution_confirmed": true
+  },
+  "notes": [
+    "Use only for empirical work when compatible with the actual assignment.",
+    "No official rubric, original student PDF or personal data is included."
+  ]
+}

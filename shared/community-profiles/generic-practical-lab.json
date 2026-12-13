@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "generic-practical-lab",
+  "title": "Generic practical lab",
+  "course": null,
+  "kinds": [
+    "lab"
+  ],
+  "base_profile": "lab-report",
+  "layout": {
+    "margins_mm": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "main_font": "Latin Modern Roman"
+  },
+  "provenance": {
+    "type": "original",
+    "description": "Original generic lab layout based on the suite's existing lab-report profile.",
+    "license": "MIT",
+    "redistribution_confirmed": true
+  },
+  "notes": [
+    "Keep exercise numbering from the assignment.",
+    "No claim of university endorsement."
+  ]
+}

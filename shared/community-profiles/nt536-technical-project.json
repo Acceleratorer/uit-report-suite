@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "nt536-technical-project",
+  "title": "NT536 deployment report (community suggestion)",
+  "course": "NT536",
+  "kinds": [
+    "project"
+  ],
+  "base_profile": "classic-technical",
+  "layout": {
+    "margins_mm": [
+      30,
+      20,
+      20,
+      20
+    ],
+    "main_font": "Times New Roman"
+  },
+  "provenance": {
+    "type": "sample-inspired",
+    "description": "Derived from the suite's existing classic-technical design; not a verified course-wide requirement.",
+    "license": "MIT",
+    "redistribution_confirmed": true
+  },
+  "notes": [
+    "Preserve real topology and configuration evidence.",
+    "Review front matter and pagination against the lecturer sample."
+  ]
+}
