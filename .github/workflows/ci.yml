@@ -27,6 +27,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-lang-other texlive-bibtex-extra lmodern
       - run: pip install -r requirements-qa.txt
       - run: python tests/smoke_build.py smoke-output
+      - run: python tests/demo_build.py demo-output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,3 +36,18 @@ jobs:
             smoke-output/**/build/*.pdf
             smoke-output/**/build/*.log
             smoke-output/**/qa/*
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: student-demo-reports
+          path: |
+            demo-output/**/main.tex
+            demo-output/**/metadata.tex
+            demo-output/**/sections/*.tex
+            demo-output/**/references.bib
+            demo-output/**/evidence/*
+            demo-output/**/HANDOFF.md
+            demo-output/**/build/*.pdf
+            demo-output/**/build/*.log
+            demo-output/**/qa/*
