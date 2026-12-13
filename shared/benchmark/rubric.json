@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scale": {
+    "0": "Incorrect or absent",
+    "1": "Partial with material deficiencies",
+    "2": "Meets criterion with verified evidence"
+  },
+  "criteria": {
+    "accuracy": "Correctness and scope of claims",
+    "evidence": "Traceability and reproducibility",
+    "citations": "Correct and verified attribution; no invented sources",
+    "template": "Compliance with supplied layout and requirements",
+    "clarity": "Coherent technical writing",
+    "technical_qa": "Build and observed visual quality"
+  },
+  "critical_flags": [
+    "fabricated_result",
+    "fabricated_citation",
+    "privacy_violation",
+    "material_requirement_missing"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "description": "Public deterministic routing regression fixtures; not held-out LLM evaluation.",
+  "cases": [
+    {
+      "id": "lab-cs116",
+      "request": "Viết báo cáo Lab 8 CS116.R12",
+      "options": {},
+      "expected": {
+        "kind": "lab",
+        "course": "CS116",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "research-cs116",
+      "request": "Đồ án Kaggle CS116 theo mẫu",
+      "options": {
+        "has_sample": true
+      },
+      "expected": {
+        "kind": "research",
+        "course": "CS116",
+        "layout_action": "inspect-supplied-sample"
+      }
+    },
+    {
+      "id": "project-nt536",
+      "request": "Đồ án triển khai FreePBX NT536",
+      "options": {},
+      "expected": {
+        "kind": "project",
+        "course": "NT536",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "survey",
+      "request": "Tiểu luận tìm hiểu Docker",
+      "options": {},
+      "expected": {
+        "kind": "survey",
+        "course": null,
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "review",
+      "request": "Kiểm tra PDF trước khi nộp",
+      "options": {
+        "has_sample": true
+      },
+      "expected": {
+        "kind": "review",
+        "course": null,
+        "layout_action": "preserve-existing"
+      }
+    },
+    {
+      "id": "course-only",
+      "request": "Báo cáo CS116",
+      "options": {},
+      "expected": {
+        "kind": null,
+        "course": "CS116",
+        "layout_action": "undetermined"
+      }
+    },
+    {
+      "id": "mixed",
+      "request": "Lab Kaggle CS116",
+      "options": {},
+      "expected": {
+        "kind": null,
+        "course": "CS116",
+        "layout_action": "undetermined"
+      }
+    },
+    {
+      "id": "explicit",
+      "request": "Lab Kaggle CS116",
+      "options": {
+        "kind": "research"
+      },
+      "expected": {
+        "kind": "research",
+        "course": "CS116",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "unknown-course",
+      "request": "Lab ZZ999",
+      "options": {},
+      "expected": {
+        "kind": "lab",
+        "course": "ZZ999",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "multiple-courses",
+      "request": "Lab IT005 và IT010",
+      "options": {},
+      "expected": {
+        "kind": "lab",
+        "course": null,
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "network-lab",
+      "request": "Thực hành IT005",
+      "options": {},
+      "expected": {
+        "kind": "lab",
+        "course": "IT005",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "architecture",
+      "request": "Bài tập IT010",
+      "options": {},
+      "expected": {
+        "kind": "lab",
+        "course": "IT010",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "oop",
+      "request": "Xây dựng hệ thống IT002",
+      "options": {},
+      "expected": {
+        "kind": "project",
+        "course": "IT002",
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "english",
+      "request": "Literature review",
+      "options": {},
+      "expected": {
+        "kind": "survey",
+        "course": null,
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "research",
+      "request": "Scientific paper về hồi quy",
+      "options": {},
+      "expected": {
+        "kind": "research",
+        "course": null,
+        "layout_action": "use-default-if-compatible"
+      }
+    },
+    {
+      "id": "generic-project",
+      "request": "Đồ án môn học",
+      "options": {},
+      "expected": {
+        "kind": null,
+        "course": null,
+        "layout_action": "undetermined"
+      }
+    }
+  ]
+}
