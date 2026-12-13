@@ -42,6 +42,12 @@ def main(argv=None):
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor")
     sub.add_parser("profiles")
+    from route import ROUTES
+    plan = sub.add_parser("plan", help="Suggest a route; inspect actual assignment before writing")
+    plan.add_argument("request")
+    plan.add_argument("--kind", choices=ROUTES)
+    plan.add_argument("--course")
+    plan.add_argument("--sample", action="store_true")
     i = sub.add_parser("install")
     i.add_argument("project", type=Path)
     i.add_argument("--dry-run", action="store_true")
@@ -71,6 +77,9 @@ def main(argv=None):
             print(json.dumps(doctor(), indent=2))
         elif a.command == "profiles":
             print(json.dumps(profiles(), ensure_ascii=False, indent=2))
+        elif a.command == "plan":
+            from route import route
+            print(json.dumps(route(a.request,a.kind,a.course,a.sample), ensure_ascii=False, indent=2))
         elif a.command == "install":
             from install import install
             print(install(a.project, a.dry_run, a.upgrade))

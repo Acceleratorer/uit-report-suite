@@ -1,6 +1,12 @@
 # Changelog
 
-## v2.3.0 (development)
+## v2.4.0 (development)
+
+- One-entry router and advisory course registry for five course codes.
+- Conservative CLI routing hints and ambiguity tests.
+- Fix lab demo line overflow and add modest emergency stretch to LaTeX profiles; strict checks unchanged.
+
+## v2.3.0
 
 - Reproducible synthetic reports for all three LaTeX profiles with actual executed evidence.
 - Safe tracked upgrades using SHA-256 manifest, dry run and conflict protection.

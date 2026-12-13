@@ -1,4 +1,4 @@
-# UIT Report Suite v2.3
+# UIT Report Suite v2.4
 
 Modular academic reporting skills for UIT students. Community-maintained conventions, not an official UIT standard.
 
@@ -12,7 +12,7 @@ Modular academic reporting skills for UIT students. Community-maintained convent
 | uit-report-qa | Independent document/evidence QA |
 
 ## Install in a Codex project
-Clone this repository separately from the target project. Install using `python shared/scripts/install.py PATH_TO_PROJECT` (add `--dry-run` for a preview). The installer copies all skills and shared resources, skips byte-identical files, and refuses conflicting files before copying. For tracked installations, use `python shared/scripts/uit_report.py install PATH_TO_PROJECT --upgrade --dry-run`, then rerun without `--dry-run`. Only files matching their last installed SHA-256 may be updated. Older untracked installations require manual reconciliation; obsolete files are never automatically deleted. Preserve sibling layout; do not install only the router. Restart the agent session if needed. Invoke `$uit-report` or the specialist directly. For example: "$uit-report Viết báo cáo CS116 theo PDF mẫu, tạo paper/main.tex và PDF".
+Clone this repository separately from the target project. Install using `python shared/scripts/install.py PATH_TO_PROJECT` (add `--dry-run` for a preview). The installer copies all skills and shared resources, skips byte-identical files, and refuses conflicting files before copying. For tracked installations, use `python shared/scripts/uit_report.py install PATH_TO_PROJECT --upgrade --dry-run`, then rerun without `--dry-run`. Only files matching their last installed SHA-256 may be updated. Older untracked installations require manual reconciliation; obsolete files are never automatically deleted. Preserve sibling layout; do not install only the router. Restart the agent session if needed. Invoke `$uit-report` once; the router loads the specialist itself. See [one-entry workflow](docs/ROUTING.vi.md). For example: "$uit-report Viết báo cáo CS116 theo PDF mẫu, tạo paper/main.tex và PDF".
 
 ## Generate and build
 From this repository root, Python 3.10+:
@@ -62,3 +62,7 @@ CI publishes compiled examples and evidence in the `student-demo-reports` artifa
 ## Community
 
 MIT-licensed suite code and original templates; see [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md). The suite is community-maintained, not endorsed by UIT. Student content and third-party assets retain their own rights.
+
+## Course-aware routing
+
+The community registry contains advisory guidance for CS116, IT005, IT010, IT002 and NT536. It does not prescribe official rubrics, scores or formatting. A course can have multiple deliverable types. Inspect assignment and sample before choosing a layout. Debug with `python shared/scripts/uit_report.py plan "Đồ án Kaggle CS116" --sample`. The agent must review keyword hints; unknown and ambiguous requests are not silently forced into a profile.
