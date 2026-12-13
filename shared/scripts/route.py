@@ -48,6 +48,8 @@ def route(request, kind=None, course=None, has_sample=False):
     selected = kind or (signals[0] if len(signals) == 1 else None)
     specialist, profile = ROUTES[selected] if selected else (None, None)
     entry = courses.get(selected_course, {})
+    from community_registry import candidates
+    suggestions = [] if len(detected) > 1 else candidates(selected, selected_course, has_sample)
     return {
         "kind": selected,
         "specialist": specialist,
@@ -58,6 +60,7 @@ def route(request, kind=None, course=None, has_sample=False):
         "kind_signals": signals,
         "course_guidance": entry.get("guidance", {}).get(selected, []),
         "layout_hint": entry.get("sample_hint"),
+        "community_profile_candidates": suggestions,
         "layout_action": ("preserve-existing" if selected == "review" else
                           "inspect-supplied-sample" if has_sample else
                           "use-default-if-compatible" if profile else "undetermined"),
