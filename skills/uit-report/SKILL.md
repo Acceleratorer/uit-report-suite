@@ -27,3 +27,6 @@ A supplied template overrides layout, not the evidence workflow. If mixed, choos
 6. Read sibling uit-report-qa/SKILL.md. Run build.py --strict where applicable, pdf_qa.py --render, and visually inspect each page, deliver source, PDF and HANDOFF.md. Never claim final-ready with unresolved required evidence.
 
 Use shared/scripts/scaffold.py for new LaTeX projects, build.py for compilation. Do not overwrite existing work. Do not publish or submit reports without authorization.
+
+## Student tooling
+Use `shared/scripts/uit_report.py doctor` to check dependencies, `profiles` to list defaults, and `new PROFILE OUTPUT --metadata student.json` to create a draft. For lecturer PDF samples use `inspect PDF observations.json` and inspect rendered pages. Measurements are observations, not requirements. Only pass `--layout reviewed-layout.json` after reviewing the margin/font overrides; other structure must be adapted in source. For Word requests use `new ... --format docx` for an editable scaffold; update fields and export/inspect PDF in Word or another compatible editor. Never commit student metadata or supplied PDFs to public repositories.

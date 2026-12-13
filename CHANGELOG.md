@@ -1,6 +1,13 @@
 # Changelog
 
-## v2.1.0 (development)
+## v2.2.0 (development)
+
+- Unified CLI, local dependency doctor, validated JSON metadata and reviewed font/margin overrides.
+- Local PDF layout observations without exporting sample text.
+- Basic editable DOCX scaffolds and Vietnamese student quickstart.
+- Student workflow tests on Linux and Windows; Word visual QA still required.
+
+## v2.1.0
 
 - Non-overwriting installer, evidence ledger and bibliography hooks.
 - Classic template typography/pagination fixes and font fallback.

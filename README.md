@@ -1,4 +1,4 @@
-# UIT Report Suite v2.1
+# UIT Report Suite v2.2
 
 Modular academic reporting skills for UIT students. Community-maintained conventions, not an official UIT standard.
 
@@ -21,7 +21,7 @@ python shared/scripts/scaffold.py scientific-article paper
 python shared/scripts/build.py paper --strict
 python -m unittest discover -s tests
 ```
-Available profiles: classic-technical, scientific-article, lab-report. Source templates are placeholders, not completed reports. To enable BibTeX after adding citations and verified entries, uncomment the two commands in `sections/references.tex`. Only compile trusted LaTeX projects; disabling shell escape is not a full sandbox. Edit metadata and sections; add verified bibliography and figures. Build needs XeLaTeX, latexmk and relevant TeX packages. Fonts must be installed locally; fallback is Latin Modern Roman. DOCX is a supported specialist workflow when appropriate tools exist, not an automated generator in this release.
+Available profiles: classic-technical, scientific-article, lab-report. Source templates are placeholders, not completed reports. To enable BibTeX after adding citations and verified entries, uncomment the two commands in `sections/references.tex`. Only compile trusted LaTeX projects; disabling shell escape is not a full sandbox. Edit metadata and sections; add verified bibliography and figures. Build needs XeLaTeX, latexmk and relevant TeX packages. Fonts must be installed locally; fallback is Latin Modern Roman. A basic DOCX scaffold is available through the unified CLI; it is not a pixel-identical conversion of LaTeX.
 
 ## Design
 Content workflows and layout profiles are independent. Lecturer template overrides defaults. The classic profile is inspired by an NT536 technical report; scientific profile by a CS116 single-column report. No sample PDF or personal data is distributed. The lab profile is a proposed default. Routing cases are manual evaluation fixtures, not proof of LLM routing accuracy. QA must inspect rendered pages and evidence; scripts alone do not certify readiness.
@@ -35,3 +35,17 @@ python shared/scripts/pdf_qa.py paper/build/main.pdf paper/qa --render
 python tests/smoke_build.py smoke-output
 ```
 PDF diagnostics report page sizes, font usage, TODOs, extraction anomalies and out-of-page text spans. This is not visual or scientific QA; inspect all rendered pages and the evidence. The same tool can inspect a supplied PDF template without rendering or copying text. CI runs unit tests on Windows/Linux and builds all profiles with a bibliography on Linux. Smoke output is explicitly a synthetic layout fixture, not student data. The agent workflow in shared/agents.md is portable guidance, not automatic subagent registration.
+
+## Bắt đầu nhanh cho sinh viên UIT
+
+Xem [hướng dẫn tiếng Việt](docs/QUICKSTART.vi.md). Công cụ chạy local; không yêu cầu API key và không gửi PDF mẫu lên mạng.
+
+```powershell
+pip install -r requirements-student.txt
+python shared/scripts/uit_report.py doctor
+python shared/scripts/uit_report.py profiles
+python shared/scripts/uit_report.py new scientific-article paper
+python shared/scripts/uit_report.py build paper --strict
+```
+
+Use `--metadata student.json` for plain-text author/course fields. Use `--format docx` for a basic Word draft and export PDF manually. Use `inspect sample.pdf observations.json` to extract layout observations, not the source text; then review them and create an explicit `--layout layout.json` override (margins and font only). See examples/ for empty configuration files. No exact PDF-to-template reconstruction or scientific verification is promised.
