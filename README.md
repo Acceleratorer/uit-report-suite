@@ -1,4 +1,4 @@
-# UIT Report Suite v2.2
+# UIT Report Suite v2.3
 
 Modular academic reporting skills for UIT students. Community-maintained conventions, not an official UIT standard.
 
@@ -12,7 +12,7 @@ Modular academic reporting skills for UIT students. Community-maintained convent
 | uit-report-qa | Independent document/evidence QA |
 
 ## Install in a Codex project
-Clone this repository separately from the target project. Install using `python shared/scripts/install.py PATH_TO_PROJECT` (add `--dry-run` for a preview). The installer copies all skills and shared resources, skips byte-identical files, and refuses conflicting files before copying. To upgrade an earlier install, back up and remove only the old suite-owned files, then reinstall. Preserve sibling layout; do not install only the router. Restart the agent session if needed. Invoke `$uit-report` or the specialist directly. For example: "$uit-report Viết báo cáo CS116 theo PDF mẫu, tạo paper/main.tex và PDF".
+Clone this repository separately from the target project. Install using `python shared/scripts/install.py PATH_TO_PROJECT` (add `--dry-run` for a preview). The installer copies all skills and shared resources, skips byte-identical files, and refuses conflicting files before copying. For tracked installations, use `python shared/scripts/uit_report.py install PATH_TO_PROJECT --upgrade --dry-run`, then rerun without `--dry-run`. Only files matching their last installed SHA-256 may be updated. Older untracked installations require manual reconciliation; obsolete files are never automatically deleted. Preserve sibling layout; do not install only the router. Restart the agent session if needed. Invoke `$uit-report` or the specialist directly. For example: "$uit-report Viết báo cáo CS116 theo PDF mẫu, tạo paper/main.tex và PDF".
 
 ## Generate and build
 From this repository root, Python 3.10+:
@@ -49,3 +49,16 @@ python shared/scripts/uit_report.py build paper --strict
 ```
 
 Use `--metadata student.json` for plain-text author/course fields. Use `--format docx` for a basic Word draft and export PDF manually. Use `inspect sample.pdf observations.json` to extract layout observations, not the source text; then review them and create an explicit `--layout layout.json` override (margins and font only). See examples/ for empty configuration files. No exact PDF-to-template reconstruction or scientific verification is promised.
+
+## Demo reports / Báo cáo mẫu
+
+See [three reproducible examples](docs/DEMOS.vi.md) with synthetic data and actual computed results. Try:
+```powershell
+python shared/scripts/uit_report.py demo scientific-article demo-paper
+python shared/scripts/uit_report.py build demo-paper --strict
+```
+CI publishes compiled examples and evidence in the `student-demo-reports` artifact. These are educational examples, not ready-to-submit assignments.
+
+## Community
+
+MIT-licensed suite code and original templates; see [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md). The suite is community-maintained, not endorsed by UIT. Student content and third-party assets retain their own rights.

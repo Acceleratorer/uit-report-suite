@@ -1,6 +1,13 @@
 # Changelog
 
-## v2.2.0 (development)
+## v2.3.0 (development)
+
+- Reproducible synthetic reports for all three LaTeX profiles with actual executed evidence.
+- Safe tracked upgrades using SHA-256 manifest, dry run and conflict protection.
+- Demo build artifacts in CI, Vietnamese demo documentation and contribution guidelines.
+- MIT license for the suite.
+
+## v2.2.0
 
 - Unified CLI, local dependency doctor, validated JSON metadata and reviewed font/margin overrides.
 - Local PDF layout observations without exporting sample text.

@@ -6,3 +6,8 @@ build/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+smoke-output/
+demo-output/
+student.json
+observations.json

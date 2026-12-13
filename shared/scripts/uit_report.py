@@ -45,6 +45,10 @@ def main(argv=None):
     i = sub.add_parser("install")
     i.add_argument("project", type=Path)
     i.add_argument("--dry-run", action="store_true")
+    i.add_argument("--upgrade", action="store_true")
+    d = sub.add_parser("demo")
+    d.add_argument("profile", choices=profiles())
+    d.add_argument("output", type=Path)
     n = sub.add_parser("new")
     n.add_argument("profile", choices=profiles())
     n.add_argument("output", type=Path)
@@ -69,7 +73,10 @@ def main(argv=None):
             print(json.dumps(profiles(), ensure_ascii=False, indent=2))
         elif a.command == "install":
             from install import install
-            print(install(a.project, a.dry_run))
+            print(install(a.project, a.dry_run, a.upgrade))
+        elif a.command == "demo":
+            from demo import create_demo
+            print(create_demo(a.profile,a.output))
         elif a.command == "new":
             print(new_report(a.profile,a.output,a.metadata,a.layout,a.format))
         elif a.command == "build":
