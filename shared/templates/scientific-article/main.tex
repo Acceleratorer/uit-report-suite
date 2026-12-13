@@ -1,0 +1,32 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{titlesec}
+\usepackage{fontspec}
+\usepackage{amsmath,graphicx,booktabs,tabularx}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình ảnh}
+\renewcommand{\listtablename}{Danh mục bảng biểu}
+\input{metadata}
+\IfFontExistsTF{New Computer Modern}{\setmainfont{New Computer Modern}}{\setmainfont{Latin Modern Roman}}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{}
+\begin{document}
+\begin{center}
+{\large\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\\ \Course\par}
+\vspace{5pt}
+{\LARGE\bfseries \ReportTitle\par}
+\vspace{8pt}
+\Author\\
+\Faculty\\
+Trường Đại học Công nghệ Thông tin, ĐHQG-HCM\\
+GVHD: \Instructor
+\end{center}
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\input{sections/body}
+\end{document}

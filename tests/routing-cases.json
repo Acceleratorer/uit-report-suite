@@ -1,0 +1,32 @@
+[
+  {
+    "request": "Báo cáo Lab 8 CS116",
+    "skill": "uit-lab-report",
+    "profile": "lab-report"
+  },
+  {
+    "request": "Đồ án Asterisk FreePBX NT536",
+    "skill": "uit-do-an",
+    "profile": "classic-technical"
+  },
+  {
+    "request": "Tìm hiểu Docker",
+    "skill": "uit-tieu-luan",
+    "profile": "classic-technical"
+  },
+  {
+    "request": "Đồ án CS116 Kaggle Stanford RNA",
+    "skill": "uit-nckh",
+    "profile": "scientific-article"
+  },
+  {
+    "request": "Kiểm tra PDF trước khi nộp",
+    "skill": "uit-report-qa",
+    "profile": "preserve-existing"
+  },
+  {
+    "request": "Kaggle report theo mẫu giảng viên",
+    "skill": "uit-nckh",
+    "profile": "custom"
+  }
+]

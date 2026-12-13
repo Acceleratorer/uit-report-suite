@@ -1,0 +1,63 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[left=30mm,right=20mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{setspace,fancyhdr}
+\IfFileExists{extsizes.sty}{\usepackage{extsizes}}{}
+\usepackage{fontspec}
+\usepackage{amsmath,graphicx,booktabs,tabularx}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình ảnh}
+\renewcommand{\listtablename}{Danh mục bảng biểu}
+\input{metadata}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Latin Modern Roman}}
+\renewcommand{\chaptername}{Chương}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \Course}
+\fancyhead[R]{\small \ShortTitle}
+\fancyfoot[L]{\small \Group}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{16pt}
+\begin{document}
+\fontsize{13}{19.5}\selectfont
+\begin{titlepage}
+\centering
+ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\\
+\Faculty\par
+\vspace{2cm}
+{\Large\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
+\Course\par\vspace{2cm}
+{\LARGE\bfseries \ReportTitle\par}
+\vfill
+GVHD: \Instructor\\
+\Author\\
+\Group\par\vfill
+TP. Hồ Chí Minh, \ReportDate
+\end{titlepage}
+\cleardoublepage
+\thispagestyle{empty}
+\begin{center}\Large\bfseries NHẬN XÉT CỦA GIẢNG VIÊN\end{center}
+\vspace{1cm}
+\newcount\reviewline
+\reviewline=0
+\loop\ifnum\reviewline<16
+\noindent\dotfill\par\vspace{4mm}
+\advance\reviewline by1
+\repeat
+\clearpage
+\pagenumbering{roman}
+\chapter*{Tóm tắt nội dung}
+\addcontentsline{toc}{chapter}{Tóm tắt nội dung}
+\input{sections/abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+\input{sections/body}
+\end{document}

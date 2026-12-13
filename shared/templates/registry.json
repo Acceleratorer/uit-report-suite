@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "profiles": {
+    "classic-technical": {
+      "class": "report",
+      "engine": "xelatex",
+      "font": "Times New Roman",
+      "fallback": "Latin Modern Roman",
+      "body_pt": 13,
+      "margins_mm": [
+        30,
+        20,
+        20,
+        20
+      ],
+      "frontmatter": "cover, review, abstract, contents, figures, tables",
+      "pagination": "roman then arabic",
+      "source": "NT536 sample-inspired; defaults not official"
+    },
+    "scientific-article": {
+      "class": "article",
+      "engine": "xelatex",
+      "font": "New Computer Modern",
+      "fallback": "Latin Modern Roman",
+      "body_pt": 10,
+      "margins_mm": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "frontmatter": "title, authors, abstract",
+      "pagination": "arabic",
+      "source": "CS116 sample-inspired"
+    },
+    "lab-report": {
+      "class": "article",
+      "engine": "xelatex",
+      "font": "Latin Modern Roman",
+      "body_pt": 11,
+      "margins_mm": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "frontmatter": "title and author",
+      "pagination": "arabic",
+      "source": "proposed default, no supplied lab sample"
+    }
+  }
+}
