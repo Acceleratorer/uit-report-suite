@@ -52,6 +52,10 @@ def main(argv=None):
     i.add_argument("project", type=Path)
     i.add_argument("--dry-run", action="store_true")
     i.add_argument("--upgrade", action="store_true")
+    agents = sub.add_parser("install-agents", help="Opt-in Codex custom roles")
+    agents.add_argument("project", type=Path)
+    agents.add_argument("--dry-run", action="store_true")
+    agents.add_argument("--upgrade", action="store_true")
     d = sub.add_parser("demo")
     d.add_argument("profile", choices=profiles())
     d.add_argument("output", type=Path)
@@ -83,6 +87,9 @@ def main(argv=None):
         elif a.command == "install":
             from install import install
             print(install(a.project, a.dry_run, a.upgrade))
+        elif a.command == "install-agents":
+            from install_agents import install_agents
+            print(install_agents(a.project,a.dry_run,a.upgrade))
         elif a.command == "demo":
             from demo import create_demo
             print(create_demo(a.profile,a.output))

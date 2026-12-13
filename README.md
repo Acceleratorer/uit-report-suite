@@ -1,4 +1,6 @@
-# UIT Report Suite v2.4
+# UIT Report Suite v3.0
+
+**New student? Read [Hướng dẫn từ A–Z (tiếng Việt)](docs/START-HERE.vi.md) first.**
 
 Modular academic reporting skills for UIT students. Community-maintained conventions, not an official UIT standard.
 
@@ -34,7 +36,7 @@ pip install -r requirements-qa.txt
 python shared/scripts/pdf_qa.py paper/build/main.pdf paper/qa --render
 python tests/smoke_build.py smoke-output
 ```
-PDF diagnostics report page sizes, font usage, TODOs, extraction anomalies and out-of-page text spans. This is not visual or scientific QA; inspect all rendered pages and the evidence. The same tool can inspect a supplied PDF template without rendering or copying text. CI runs unit tests on Windows/Linux and builds all profiles with a bibliography on Linux. Smoke output is explicitly a synthetic layout fixture, not student data. The agent workflow in shared/agents.md is portable guidance, not automatic subagent registration.
+PDF diagnostics report page sizes, font usage, TODOs, extraction anomalies and out-of-page text spans. This is not visual or scientific QA; inspect all rendered pages and the evidence. The same tool can inspect a supplied PDF template without rendering or copying text. CI runs unit tests on Windows/Linux and builds all profiles with a bibliography on Linux. Smoke output is explicitly a synthetic layout fixture, not student data. Native Codex role files are available through the explicit install-agents command; generic/serial fallback remains available.
 
 ## Bắt đầu nhanh cho sinh viên UIT
 
@@ -66,3 +68,12 @@ MIT-licensed suite code and original templates; see [LICENSE](LICENSE) and [CONT
 ## Course-aware routing
 
 The community registry contains advisory guidance for CS116, IT005, IT010, IT002 and NT536. It does not prescribe official rubrics, scores or formatting. A course can have multiple deliverable types. Inspect assignment and sample before choosing a layout. Debug with `python shared/scripts/uit_report.py plan "Đồ án Kaggle CS116" --sample`. The agent must review keyword hints; unknown and ambiguous requests are not silently forced into a profile.
+
+## Optional native Codex roles
+
+```powershell
+python shared/scripts/uit_report.py install "$HOME"
+python shared/scripts/uit_report.py install-agents "$HOME" --dry-run
+python shared/scripts/uit_report.py install-agents "$HOME"
+```
+User-scope installation places resources in ~/.agents and optional role files in ~/.codex/agents. Replace "$HOME" with a project path for project scope. Native roles are opt-in; no model, permissions or config.toml changes. See shared/agents.md and the [Codex custom agent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents). Local tools are not an autonomous report-writing engine without an agent runtime. Tests validate files and install behavior, not live model delegation.
