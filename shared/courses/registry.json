@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "policy": "Community suggestions only. No verified course-wide grading or layout requirements. Assignment and supplied sample override.",
+  "courses": {
+    "CS116": {
+      "domain": "Python and machine learning",
+      "guidance": {
+        "lab": [
+          "Preserve exercise numbering; record notebook cells and executed outputs.",
+          "Explain preprocessing, model evaluation and library usage when relevant."
+        ],
+        "research": [
+          "Document data origin, split, leakage controls, metric, baseline and actual experiments.",
+          "For Kaggle distinguish final/private rank, public score, user-reported claims and submission evidence."
+        ],
+        "project": [
+          "Map requirements to implementation and tests; use ML guidance only if relevant."
+        ]
+      },
+      "sample_hint": "A single-column empirical report is a possible layout for research work, not a universal course requirement."
+    },
+    "IT005": {
+      "domain": "Computer networks",
+      "guidance": {
+        "lab": [
+          "Document topology, addressing, commands, captures and observed packet behavior; redact credentials."
+        ],
+        "project": [
+          "Trace protocol choices and test cases to actual topology and logs."
+        ]
+      }
+    },
+    "IT010": {
+      "domain": "Computer organization",
+      "guidance": {
+        "lab": [
+          "State bit width, signedness and representation; show intermediate calculations and observed simulator outputs where applicable."
+        ],
+        "project": [
+          "Explain component interfaces and verify expected versus observed behavior."
+        ]
+      }
+    },
+    "IT002": {
+      "domain": "Object-oriented programming",
+      "guidance": {
+        "lab": [
+          "Map exercises to classes, methods, edge cases and execution evidence."
+        ],
+        "project": [
+          "Describe class relationships and design decisions; test functional requirements."
+        ]
+      }
+    },
+    "NT536": {
+      "domain": "Multimedia communications",
+      "guidance": {
+        "lab": [
+          "Record environment, protocol and observed evidence."
+        ],
+        "project": [
+          "Describe topology, versions, dependency order, configuration and requirement-to-test matrix. Redact credentials."
+        ]
+      },
+      "sample_hint": "A chapter-based technical report is a possible layout for deployment work, not a universal course requirement."
+    }
+  }
+}

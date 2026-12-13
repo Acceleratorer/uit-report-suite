@@ -21,8 +21,10 @@ def body(profile, d):
 Thực hành sắp xếp danh sách, tính tổng và trung bình bằng thư viện chuẩn Python.
 Dữ liệu trong ví dụ được tạo thủ công, không phải dữ liệu của môn học.
 \section{Môi trường và phương pháp}
-Chạy Python 3.10 trở lên. Hàm \texttt{sorted} tạo danh sách mới, hàm \texttt{sum}
-tính tổng và \texttt{statistics.mean} tính trung bình. Chương trình lưu kết quả vào JSON.
+Chạy Python 3.10 trở lên. Sử dụng hàm \texttt{sorted} để sắp xếp.
+
+Hàm \texttt{sum} tính tổng. Hàm \texttt{statistics.mean} tính trung bình.
+Kết quả được lưu vào JSON.
 \section{Kết quả}
 Danh sách đầu vào: """ + str(d["inputs"]) + r""". Danh sách đã sắp xếp:
 """ + str(d["sorted"]) + r""".

@@ -16,7 +16,12 @@ Classify by methodology, not by the label đồ án. Read exactly one primary si
 - Empirical ML, Kaggle, algorithm experiments or scientific paper: uit-nckh.
 - Review only: uit-report-qa.
 
+The user only needs to invoke this router. Read the selected sibling skill yourself; do not ask the user to choose specialist names. Course code alone never determines the report kind. Use shared/courses/registry.json for advisory course guidance only; use the actual assignment, sample and evidence to decide. `uit_report.py plan` provides conservative keyword hints, not authoritative routing. If hints are ambiguous, resolve from the actual task and files; ask only if an essential ambiguity remains.
+
 A supplied template overrides layout, not the evidence workflow. If mixed, choose the dominant deliverable and load only relevant secondary guidance. Do not recurse into the router from a specialist.
+
+## One-entry workflow
+Read the assignment and existing project first. Identify missing inputs, choose mode (write, revise, scaffold or review), infer the requested output, and record selected specialist, course, layout and backend. If the user requests a complete report, continue through source creation, compile and QA without requiring them to invoke another skill. For a revision preserve existing files and edit only authorized content. Do not interpret a keyword match as permission to execute costly experiments or submit work.
 
 ## Execute
 1. Inspect assignment, provided samples, repo, logs and existing outputs. Record route, template, backend and unresolved requirements.
