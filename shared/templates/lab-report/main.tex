@@ -3,6 +3,7 @@
 \usepackage{fontspec}
 \usepackage{amsmath,graphicx,booktabs,tabularx}
 \usepackage{caption}
+\usepackage{indentfirst}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
@@ -11,6 +12,8 @@
 \renewcommand{\listtablename}{Danh mục bảng biểu}
 \input{metadata}
 \setmainfont{Latin Modern Roman}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\InputIfFileExists{layout.tex}{}{}
 \begin{document}
 \begin{center}
 {\Large\bfseries \ReportTitle}\\
@@ -19,4 +22,5 @@
 GVHD: \Instructor
 \end{center}
 \input{sections/body}
+\input{sections/references}
 \end{document}

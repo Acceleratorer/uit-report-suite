@@ -4,6 +4,7 @@
 \usepackage{fontspec}
 \usepackage{amsmath,graphicx,booktabs,tabularx}
 \usepackage{caption}
+\usepackage{indentfirst}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
@@ -11,9 +12,13 @@
 \renewcommand{\listfigurename}{Danh mục hình ảnh}
 \renewcommand{\listtablename}{Danh mục bảng biểu}
 \input{metadata}
-\IfFontExistsTF{New Computer Modern}{\setmainfont{New Computer Modern}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{New Computer Modern}{\setmainfont{New Computer Modern}}{%
+  \IfFileExists{newcomputermodern.sty}{\usepackage{newcomputermodern}}{\setmainfont{Latin Modern Roman}}}
+\renewcommand{\abstractname}{Abstract}
 \titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.5em}{}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\InputIfFileExists{layout.tex}{}{}
 \begin{document}
 \begin{center}
 {\large\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\\ \Course\par}
@@ -29,4 +34,5 @@ GVHD: \Instructor
 \input{sections/abstract}
 \end{abstract}
 \input{sections/body}
+\input{sections/references}
 \end{document}

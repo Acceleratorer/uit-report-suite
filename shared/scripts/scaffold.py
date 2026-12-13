@@ -24,7 +24,13 @@ def scaffold(profile, output):
     command = "chapter" if profile == "classic-technical" else "section"
     body = "\n".join(f"\\{command}{{{title}}}\n[TODO: Nội dung và bằng chứng.]\n" for title in headings[profile])
     (output / "sections/body.tex").write_text(body, encoding="utf-8")
+    (output / "sections/references.tex").write_text(
+        "% Uncomment after adding verified citations and BibTeX records.\n"
+        "% \\bibliographystyle{unsrt}\n% \\bibliography{references}\n", encoding="utf-8")
     (output / "references.bib").write_text("% Add verified sources only.\n", encoding="utf-8")
+    (output / "evidence/claim_ledger.csv").write_text(
+        "claim,source,locator,version,value,status,notes\n", encoding="utf-8")
+    (output / ".gitignore").write_text("build/\nqa/\n", encoding="utf-8")
     (output / "HANDOFF.md").write_text(f"# Draft\n\nProfile: {profile}\n\nAll TODO fields require completion. No scientific claims verified. Build and visual QA pending.\n", encoding="utf-8")
 
 if __name__ == "__main__":
