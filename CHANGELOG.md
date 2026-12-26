@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.1.1 (2026-12-26)
+
+- Made `vietnamese-docx` an automatic secondary style and document-QA layer for
+  Vietnamese and bilingual report requests, including LaTeX output.
+- Added `supporting_skills` to route plans so callers can see the fused skill
+  explicitly.
+
 ## v3.1.0 (2026-12-26)
 
 - Integrated the MIT-licensed `vietnamese-docx` skill from

@@ -55,6 +55,8 @@ def route(request, kind=None, course=None, has_sample=False):
     return {
         "kind": selected,
         "specialist": specialist,
+        "supporting_skills": ["vietnamese-docx"],
+        "supporting_skill_policy": "Load vietnamese-docx for Vietnamese or bilingual documents and reports as a secondary style and document-QA layer.",
         "profile": profile,
         "course": selected_course,
         "detected_courses": detected,

@@ -55,12 +55,14 @@ Use `--metadata student.json` for plain-text author/course fields. Use `--format
 
 ## Vietnamese DOCX integration
 
-The `skills/vietnamese-docx` folder integrates the reusable DOCX workflow from
+The `skills/vietnamese-docx` folder integrates the reusable Vietnamese document
+workflow from
 [`bGiaHuy/vietnamese-docs-style`](https://github.com/bGiaHuy/vietnamese-docs-style).
 It adds Vietnamese academic writing guidance, editable templates, OOXML layout
 helpers and selective DOCX validation. Invoke `$uit-report` once and load this
-skill as secondary guidance when the requested deliverable is Word/DOCX. The
-import keeps the upstream MIT license and attribution. Demo screenshots,
+skill as secondary guidance for every Vietnamese or bilingual document/report,
+including LaTeX reports. DOCX requests additionally use its editable templates
+and OOXML tooling. The import keeps the upstream MIT license and attribution. Demo screenshots,
 evaluation logs and unrelated generated examples are excluded from the suite.
 
 ## Demo reports / Báo cáo mẫu

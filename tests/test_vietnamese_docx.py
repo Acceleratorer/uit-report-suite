@@ -33,8 +33,16 @@ class VietnameseDocxIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(result["kind"], "docx")
         self.assertEqual(result["specialist"], "vietnamese-docx")
+        self.assertEqual(result["supporting_skills"], ["vietnamese-docx"])
         self.assertTrue(result["requires_agent_review"])
         self.assertFalse(result["routing_ambiguous"])
+
+    def test_vietnamese_style_is_declared_for_scientific_reports(self):
+        from route import route
+
+        result = route("Báo cáo CS116 Kaggle song ngữ Việt Anh")
+        self.assertEqual(result["specialist"], "uit-nckh")
+        self.assertEqual(result["supporting_skills"], ["vietnamese-docx"])
 
 
 if __name__ == "__main__":
