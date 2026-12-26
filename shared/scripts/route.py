@@ -12,6 +12,7 @@ ROUTES = {
     "survey": ("uit-tieu-luan", "classic-technical"),
     "research": ("uit-nckh", "scientific-article"),
     "review": ("uit-report-qa", "preserve-existing"),
+    "docx": ("vietnamese-docx", "academic-docx"),
 }
 # Generic "đồ án", "báo cáo", and a course code alone are intentionally insufficient.
 SIGNALS = {
@@ -20,6 +21,7 @@ SIGNALS = {
     "survey": r"\b(?:tieu luan|literature review|survey|tong quan tai lieu)\b",
     "research": r"\b(?:kaggle|nghien cuu thuc nghiem|scientific paper|research paper|ablation|thuc nghiem mo hinh)\b",
     "review": r"\b(?:ra soat|review only|kiem tra bao cao|kiem tra pdf|soat loi)\b",
+    "docx": r"\b(?:docx|word document|microsoft word|file word|van ban word|bao cao word)\b",
 }
 
 

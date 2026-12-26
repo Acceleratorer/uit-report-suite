@@ -15,6 +15,9 @@ Classify by methodology, not by the label đồ án. Read exactly one primary si
 - Literature survey without original experiments: uit-tieu-luan.
 - Empirical ML, Kaggle, algorithm experiments or scientific paper: uit-nckh.
 - Review only: uit-report-qa.
+- DOCX creation or revision: load `vietnamese-docx` for Vietnamese document
+  conventions and DOCX QA tooling, while keeping the methodology specialist as
+  the primary workflow when the document is also a project, lab report or paper.
 
 The user only needs to invoke this router. Read the selected sibling skill yourself; do not ask the user to choose specialist names. Course code alone never determines the report kind. Use shared/courses/registry.json for advisory course guidance only; use the actual assignment, sample and evidence to decide. `uit_report.py plan` provides conservative keyword hints, not authoritative routing. If hints are ambiguous, resolve from the actual task and files; ask only if an essential ambiguity remains.
 

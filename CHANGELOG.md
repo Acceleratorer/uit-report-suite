@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.1.0 (2026-12-26)
+
+- Integrated the MIT-licensed `vietnamese-docx` skill from
+  `bGiaHuy/vietnamese-docs-style`.
+- Added Vietnamese academic document guidance, DOCX templates, OOXML layout
+  helpers and validation scripts under `skills/vietnamese-docx`.
+- Added conservative DOCX routing hints while preserving the existing
+  methodology-first report router.
+- Added a regression test for the imported skill structure and DOCX route.
+
 ## v3.0.0 (development)
 
 - Six optional native Codex role TOMLs and safe opt-in installer.

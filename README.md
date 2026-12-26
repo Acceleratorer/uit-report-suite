@@ -1,4 +1,4 @@
-# UIT Report Suite v3.0
+# UIT Report Suite v3.1
 
 **New student? Read [Hướng dẫn từ A–Z (tiếng Việt)](docs/START-HERE.vi.md) first.**
 
@@ -12,6 +12,7 @@ Modular academic reporting skills for UIT students. Community-maintained convent
 | uit-tieu-luan | Literature review |
 | uit-nckh | Empirical research, ML and scientific papers |
 | uit-report-qa | Independent document/evidence QA |
+| vietnamese-docx | Vietnamese academic DOCX conventions, templates and layout QA |
 
 ## Install in a Codex project
 Clone this repository separately from the target project. Install using `python shared/scripts/install.py PATH_TO_PROJECT` (add `--dry-run` for a preview). The installer copies all skills and shared resources, skips byte-identical files, and refuses conflicting files before copying. For tracked installations, use `python shared/scripts/uit_report.py install PATH_TO_PROJECT --upgrade --dry-run`, then rerun without `--dry-run`. Only files matching their last installed SHA-256 may be updated. Older untracked installations require manual reconciliation; obsolete files are never automatically deleted. Preserve sibling layout; do not install only the router. Restart the agent session if needed. Invoke `$uit-report` once; the router loads the specialist itself. See [one-entry workflow](docs/ROUTING.vi.md). For example: "$uit-report Viết báo cáo CS116 theo PDF mẫu, tạo paper/main.tex và PDF".
@@ -51,6 +52,16 @@ python shared/scripts/uit_report.py build paper --strict
 ```
 
 Use `--metadata student.json` for plain-text author/course fields. Use `--format docx` for a basic Word draft and export PDF manually. Use `inspect sample.pdf observations.json` to extract layout observations, not the source text; then review them and create an explicit `--layout layout.json` override (margins and font only). See examples/ for empty configuration files. No exact PDF-to-template reconstruction or scientific verification is promised.
+
+## Vietnamese DOCX integration
+
+The `skills/vietnamese-docx` folder integrates the reusable DOCX workflow from
+[`bGiaHuy/vietnamese-docs-style`](https://github.com/bGiaHuy/vietnamese-docs-style).
+It adds Vietnamese academic writing guidance, editable templates, OOXML layout
+helpers and selective DOCX validation. Invoke `$uit-report` once and load this
+skill as secondary guidance when the requested deliverable is Word/DOCX. The
+import keeps the upstream MIT license and attribution. Demo screenshots,
+evaluation logs and unrelated generated examples are excluded from the suite.
 
 ## Demo reports / Báo cáo mẫu
 
